@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hafiva | Everything you need, closer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--indigo:#1f2a6b;--gold:#f2b233;--bg:#f6f7fb;--card:#fff;--text:#171a2b;--muted:#585d75;--line:#dde0ec;--head:#1f2a6b}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10132a;--card:#1a1e3b;--text:#eef0fa;--muted:#b3b7d0;--line:#31365c;--head:#cdd3ff}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,Roboto,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+h1,h2,.logo{font-family:"Bricolage Grotesque",sans-serif;line-height:1.1}
+.wrap{max-width:1000px;margin:auto;padding:0 18px}
+header{background:var(--indigo);color:#fff;padding-top:env(safe-area-inset-top)}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
+.logo{font-size:1.6rem;font-weight:800}
+.hero{padding-top:28px;padding-bottom:36px}
+h1{font-size:clamp(2.2rem,9vw,3.8rem);font-weight:800;max-width:12ch}
+.hero p{margin:12px 0 22px;max-width:44ch}
+.search{background:var(--card);color:var(--text);padding:14px;border-radius:16px;display:grid;gap:10px;border-bottom:6px solid var(--gold)}
+label{font-size:.85rem;font-weight:600;display:grid;gap:4px}
+input,select,button{font:inherit;font-size:16px;min-height:46px;border-radius:10px}
+input,select{width:100%;padding:0 12px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+button{border:0;padding:0 18px;font-weight:700;background:var(--gold);color:#171a2b;cursor:pointer}
+.ghost{background:transparent;color:#fff;border:1px solid #fff8;min-height:40px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section{padding-top:32px}
+h2{font-size:1.5rem;color:var(--head);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.item span{display:block;color:var(--muted);font-size:.9rem}
+.sell{margin-top:36px;background:var(--indigo);color:#fff;border-radius:16px;padding:24px}
+.sell p{margin:8px 0 16px}
+.sell h2{color:#fff}
+footer{text-align:center;color:var(--muted);padding:32px 18px calc(32px + env(safe-area-inset-bottom));font-size:.9rem}
+#note{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:420px;margin:auto;background:#171a2b;color:#fff;padding:14px;border-radius:10px;display:none}
+@media(min-width:720px){.search{grid-template-columns:2fr 1fr 1fr auto;align-items:end}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <div class="logo">Hafiva</div>
+    <button class="ghost" data-soon="Log in">Log in</button>
+  </nav>
+  <div class="wrap hero">
+    <h1>Everything you need, closer.</h1>
+    <p>Find shops, sellers and skilled hands near you, in all 36 states and the FCT.</p>
+    <form class="search" id="search">
+      <label>What do you need?<input id="q" placeholder="Phone, fabric, plumber"></label>
+      <label>State<select id="state"><option value="">All Nigeria</option></select></label>
+      <label>City or town<input id="city" placeholder="e.g. Zaria"></label>
+      <button>Search</button>
+    </form>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <h2>Shop by category</h2>
+    <div class="grid">
+      <div class="item">📱 Phones and electronics</div>
+      <div class="item">👗 Fashion and fabrics</div>
+      <div class="item">🥘 Food and groceries</div>
+      <div class="item">🛋️ Home and furniture</div>
+    </div>
+  </section>
+  <section>
+    <h2>Find a service</h2>
+    <div class="grid">
+      <div class="item">🔧 Plumbers</div>
+      <div class="item">💡 Electricians</div>
+      <div class="item">💇 Hairdressers</div>
+      <div class="item">🚗 Mechanics</div>
+      <div class="item">🧵 Tailors</div>
+    </div>
+  </section>
+  <div class="sell">
+    <h2>Sell on Hafiva</h2>
+    <p>Show your products or services to buyers near you.</p>
+    <button data-soon="Seller registration">Register as a seller</button>
+  </div>
+</main>
+<footer>Hafiva. Everything you need, closer.</footer>
+<div id="note" role="status"></div>
+<script>
+const states=["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","FCT (Abuja)","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
+const select=document.getElementById("state");
+states.forEach(s=>select.add(new Option(s,s)));
+const note=document.getElementById("note");
+let timer;
+function say(text){
+  note.textContent=text;
+  note.style.display="block";
+  clearTimeout(timer);
+  timer=setTimeout(()=>note.style.display="none",3500);
+}
+document.getElementById("search").addEventListener("submit",e=>{
+  e.preventDefault();
+  say("Search is not connected yet. We will build it in a later step.");
+});
+document.querySelectorAll("[data-soon]").forEach(b=>b.addEventListener("click",()=>say(b.dataset.soon+" is coming in a later step.")));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.76.0/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL = "https://hzozoxhayagadnxibych.supabase.co";
+const SUPABASE_KEY = "sb_publishable_cveVuvR0aepc9pW0wnmTrg_4scSbtQ8";
+const connection = document.createElement("p");
+connection.textContent = "Checking Supabase connection...";
+document.querySelector("footer").append(connection);
+let db;
+async function testConnection() {
+  try {
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const res = await fetch(SUPABASE_URL + "/auth/v1/settings", { headers: { apikey: SUPABASE_KEY } });
+    connection.textContent = res.ok ? "✅ Supabase connected" : "❌ Supabase error " + res.status;
+  } catch (error) {
+    connection.textContent = "❌ Could not connect: " + error.message;
+  }
+}
+testConnection();
+</script>
+</body>
+</html>
